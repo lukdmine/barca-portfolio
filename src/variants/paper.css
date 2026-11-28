@@ -1,0 +1,290 @@
+/* Varianta „Papír“ – tichá, tisková, bílá. */
+
+.v-paper {
+  --paper: #fdfcfa;
+  --ink: #15130f;
+  --ink-soft: #57524a;
+  --ink-faint: #8d8781;
+  --rule: #e4e0d8;
+  --gutter: clamp(1.5rem, 5vw, 4.5rem);
+
+  font-family: var(--serif);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.v-paper .page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: clamp(1.25rem, 3.5vw, 2.25rem) var(--gutter) 0;
+}
+
+.v-paper .micro {
+  font-family: var(--ui-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.v-paper .link {
+  text-decoration: none;
+  padding-bottom: 0.15em;
+  border-bottom: 1px solid transparent;
+  transition: color 0.35s ease, border-color 0.35s ease;
+}
+
+.v-paper .link:hover,
+.v-paper .link:focus-visible {
+  color: var(--ink);
+  border-bottom-color: var(--rule);
+}
+
+.v-paper :focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.v-paper .masthead,
+.v-paper .colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.v-paper .nav {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+/* horní lišta zůstává při scrollu vidět; podklad v barvě papíru,
+   ať pod ní text neprosvítá */
+.v-paper .masthead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding-block: 0.85rem;
+  margin-top: -0.85rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.v-paper .colophon {
+  margin-top: clamp(3rem, 8vw, 6rem);
+  padding: 1.25rem 0;
+}
+
+/* --- titulní obrazovka --- */
+
+.v-paper .hero {
+  min-height: calc(100svh - 8rem);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(3rem, 9vh, 7rem) 0;
+}
+
+.v-paper .portrait img {
+  translate: calc(var(--mx, 0) * -4px) calc(var(--my, 0) * -3px);
+  width: auto;
+  height: clamp(340px, 60svh, 620px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.v-paper .portrait figcaption {
+  margin-top: 0.9rem;
+  max-width: 24ch;
+  font-size: 0.8125rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+
+.v-paper .intro {
+  max-width: 34rem;
+}
+
+.v-paper h1 {
+  font-size: clamp(3rem, 8.5vw, 6.5rem);
+  font-weight: 300;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+}
+
+.v-paper h1 .given,
+.v-paper h1 .family {
+  display: block;
+}
+
+.v-paper h1 .family {
+  font-style: italic;
+  font-weight: 200;
+  margin-left: -0.04em;
+}
+
+.v-paper .tagline {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--ui-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.v-paper .lead {
+  margin-top: 1.75rem;
+  max-width: 36ch;
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  line-height: 1.7;
+  color: var(--ink-soft);
+  hyphens: auto;
+}
+
+/* --- sekce --- */
+
+.v-paper .block {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  padding: clamp(3.5rem, 9vw, 7.5rem) 0;
+  scroll-margin-top: 2rem;
+}
+
+.v-paper .block h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.v-paper .block__lead {
+  margin-bottom: 1.1rem;
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--ink-faint);
+}
+
+.v-paper .block__body {
+  max-width: 44rem;
+}
+
+.v-paper .prose {
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.75;
+  color: var(--ink-soft);
+  hyphens: auto;
+}
+
+.v-paper .prose + .prose {
+  margin-top: 1.1em;
+}
+
+.v-paper .entries {
+  /* přes celou šířku bloku, takže začíná zarovnaný s nadpisem sekce */
+  grid-column: 1 / -1;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.v-paper .entry {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.v-paper .entry__period {
+  padding-top: 0.55em;
+}
+
+.v-paper .entry h3 {
+  font-size: 1.375rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.v-paper .entry__place {
+  margin: 0.2rem 0 0.7rem;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+.v-paper .contact-mail {
+  margin-top: 1.25rem;
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 300;
+}
+
+.v-paper .social {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+/* --- menší obrazovky --- */
+
+@media (max-width: 860px) {
+  .v-paper .hero {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: clamp(2rem, 7vw, 3rem);
+    padding: clamp(2rem, 6vh, 4rem) 0;
+  }
+
+  .v-paper .portrait img {
+    height: auto;
+    width: min(78%, 22rem);
+  }
+
+  .v-paper .intro {
+    max-width: none;
+  }
+
+  .v-paper .block {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .v-paper .entry {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .v-paper .entry__period {
+    padding-top: 0;
+  }
+}
+
+/* --- nástup --- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .v-paper .masthead,
+  .v-paper .portrait,
+  .v-paper h1 .given,
+  .v-paper h1 .family,
+  .v-paper .tagline,
+  .v-paper .lead {
+    animation: paper-rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  }
+
+  .v-paper .masthead { animation-delay: 0.05s; }
+  .v-paper h1 .given { animation-delay: 0.12s; }
+  .v-paper h1 .family { animation-delay: 0.2s; }
+  .v-paper .tagline { animation-delay: 0.3s; }
+  .v-paper .lead { animation-delay: 0.38s; }
+  .v-paper .portrait { animation-delay: 0.16s; animation-duration: 1.2s; }
+}
+
+@keyframes paper-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}

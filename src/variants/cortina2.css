@@ -1,0 +1,52 @@
+/* Cortina 2 – přeladění sdíleného rozvržení z mist.css: bezpatkové písmo
+   a nižší pásmo hor. Vše ostatní zůstává. */
+
+.v-mist.v-cortina2 {
+  /* jediná změna písma: nadpisy sdílejí grotesk se zbytkem stránky */
+  --serif: var(--sans);
+}
+
+/* Hory drží v dolní třetině: horní hrana obrázku je ve dvou třetinách
+   úvodní obrazovky, takže tam končí i nejvzdálenější hřeben. Mlžný
+   přechod je jen naznačený, aby ta hranice zůstala čitelná. */
+.v-cortina2 .range {
+  height: 34%;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 7%,
+    #000 18%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 7%,
+    #000 18%
+  );
+}
+
+/* Grotesk unese v titulku o něco užší prostrkání a pevnější řez než
+   Newsreader, jinak by jméno působilo rozsypaně. */
+.v-cortina2 h1 {
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+
+.v-cortina2 .block h2,
+.v-cortina2 .contact h2,
+.v-cortina2 .contact__mail {
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+
+.v-cortina2 .entry h3 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 900px) {
+  /* na výšku je obrazovka užší a hory by se srazily do proužku */
+  .v-cortina2 .range {
+    height: 30%;
+  }
+}

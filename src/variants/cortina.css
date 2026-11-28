@@ -1,0 +1,179 @@
+/* Varianta „Cortina“ – staví na rozvržení Mlhy (mist.css) a přidává
+   barevnou linku. Čtyři barvy jsou převzaté z varianty Vlny a drží
+   jeden systém: první záložka v liště, vlnka pod prvním nadpisem
+   i první barevná vrstevnice mají stejný tón, druhá druhý a tak dál.
+
+   Dvojitá třída .v-mist.v-cortina je tam, kde se přebíjí pravidlo
+   z mist.css – aby nerozhodovalo, v jakém pořadí se styly sloučí. */
+
+.v-cortina {
+  /* barva nejbližšího pásma hor – na ní stojí první oddíl s fotkou,
+     takže hory plynule přecházejí do plochy pod sebou */
+  --ground: #252c17;
+  --ground-fg: #eef0e4;
+
+  --acc-1: #6b4be8; /* fialová */
+  --acc-2: #ff85ac; /* růžová */
+  --acc-3: #c0a24a; /* okrová – teplé tóny z fotky */
+  --acc-4: #6b7238; /* olivová zeleň z fotky */
+}
+
+/* tón sekce i záložky; dědí ho vlnka a podtržení */
+.v-cortina .tone--1 { --tone: var(--acc-1); }
+.v-cortina .tone--2 { --tone: var(--acc-2); }
+.v-cortina .tone--3 { --tone: var(--acc-3); }
+.v-cortina .tone--4 { --tone: var(--acc-4); }
+
+/* --- barevné podtržení záložek v liště --- */
+
+.v-mist.v-cortina .bar__nav a {
+  border-bottom-width: 2px;
+  border-bottom-color: var(--tone);
+  transition: color 0.3s ease, border-bottom-color 0.3s ease;
+}
+
+.v-mist.v-cortina .bar__nav a:hover {
+  color: var(--deep);
+  border-bottom-color: var(--tone);
+}
+
+/* --- hřeben pod nadpisem sekce ---
+   Místo vlnky z Vln je tu úsek skutečné vrstevnice z téže mapy, ze
+   které se kreslí hory nahoře (viz ridgeMark.js). Tah je vlasový,
+   aby se členitost hřebene neslila do klikyháku. */
+
+.v-cortina .squiggle {
+  display: block;
+  width: 6.5rem;
+  height: auto;
+  margin-top: 0.9rem;
+  color: var(--tone);
+  overflow: visible;
+}
+
+.v-cortina .squiggle path {
+  stroke-width: 1.8;
+}
+
+/* hřeben se při doscrollování sám nakreslí, zleva doprava */
+@media (prefers-reduced-motion: no-preference) {
+  .v-cortina .squiggle path {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s;
+  }
+
+  .v-cortina [data-reveal].is-in .squiggle path {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Barevné vrstevnice v horách tu styl nemají: kreslí je na plátno
+   TerrainRange a z tohoto souboru si bere jen barvy --acc-1 až 4. */
+
+/* --- první oddíl s fotkou stojí na zemi z hor ---
+   Užší a nižší než ostatní oddíly: zelený pruh má být pás země pod
+   horami, ne další plnohodnotná sekce. */
+
+.v-mist.v-cortina .block--open {
+  background: var(--ground);
+  color: var(--ground-fg);
+  padding-block: clamp(2rem, 4.5vw, 3.25rem);
+
+  /* Vpravo dole je ze zelené uříznutý trojúhelník: po spodní hraně
+     měří 3 cm a stoupá pod 30°, takže u pravého okraje sahá
+     3 × tan 30° = 1,73 cm vysoko. Pod řezem prosvítá papír stránky. */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 1.73cm),
+    calc(100% - 3cm) 100%,
+    0 100%
+  );
+}
+
+/* Zelený oddíl nesmí naskakovat zespodu jako ostatní sekce: je to
+   pokračování hor, a kdyby se odkrýval až při doscrollování, na
+   okamžik by se od nich odtrhl a mezi nimi prosvitl papír. */
+.v-mist.v-cortina .block--open[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fotka se při scrollu nepatrně přibližuje – o 6 % za dobu, co je
+   oddíl vidět. Rám fotku ořízne, takže roste dovnitř a nic neposouvá. */
+.v-mist.v-cortina .block--open .portrait {
+  overflow: clip;
+}
+
+.v-mist.v-cortina .block--open .portrait img {
+  scale: calc(1 + var(--p, 0) * 0.06);
+}
+
+/* na úzkých oknech by 3 cm ukrojily třetinu šířky */
+@media (max-width: 600px) {
+  .v-mist.v-cortina .block--open {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 1.15cm),
+      calc(100% - 2cm) 100%,
+      0 100%
+    );
+  }
+}
+
+.v-mist.v-cortina .block--open .wrap {
+  max-width: 56rem;
+  grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.v-mist.v-cortina .block--open .lead {
+  color: rgba(238, 240, 228, 0.82);
+}
+
+.v-mist.v-cortina .block--open .portrait figcaption {
+  color: rgba(238, 240, 228, 0.6);
+}
+
+/* --- studium v oddílu „O mně“ ---
+   Celá plocha vyplněná přechodem shora dolů: fialová nahoře, růžová
+   dole. Obě barvy jsou --acc-1 a --acc-2, tedy přesně ty, které nese
+   animace hor nahoře (v Cortině obtažené vrstevnice, ve Spektru
+   přímo pásma hor). Týká se výpisu, který stojí pod souvislým textem –
+   tedy studia; výpisy v ostatních oddílech mají jen úvodní větu,
+   takže je pravidlo mine. V rohu sedí hora ze dvou přelínajících se
+   trojúhelníků, stejná značka jako u volitelných předmětů.
+
+   Barvy jsou zesvětlené vmícháním papíru, aby odpovídaly tomu, jak
+   fialová a růžová vypadají v horách – tam je taky ředí mlha a papír
+   pod nimi, takže sytou barvu na stránce nikde neuvidíš. */
+
+.v-mist.v-cortina .block__body:has(.prose) ~ .entries {
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  padding-right: clamp(3.75rem, 6.5vw, 5rem);
+  background-color: color-mix(in srgb, var(--acc-1) 48%, var(--paper));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14' fill='none' stroke='%231c180d' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M1.5 12.5 8.5 3.5 15.5 12.5'/%3E%3Cpath d='M8.5 12.5 14.5 5.5 21.5 12.5'/%3E%3C/svg%3E"),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--acc-1) 48%, var(--paper)) 0%,
+      color-mix(in srgb, var(--acc-2) 48%, var(--paper)) 100%
+    );
+  background-repeat: no-repeat;
+  background-position:
+    right clamp(1.25rem, 2.5vw, 1.75rem) top clamp(1.25rem, 2.5vw, 1.75rem),
+    0 0;
+  background-size: 1.5rem auto, cover;
+  color: var(--deep);
+}
+
+.v-mist.v-cortina .block__body:has(.prose) ~ .entries .entry__period,
+.v-mist.v-cortina .block__body:has(.prose) ~ .entries .entry__place {
+  color: rgba(28, 24, 13, 0.66);
+}
+
+.v-mist.v-cortina .block__body:has(.prose) ~ .entries .prose,
+.v-mist.v-cortina .block__body:has(.prose) ~ .entries h3 {
+  color: var(--deep);
+}

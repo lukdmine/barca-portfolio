@@ -1,0 +1,388 @@
+/* Varianta „Mlha“ – osmnáct pásem hor mizejících do dálky.
+   Chladná modrozelená paleta a souměrná, plakátová titulní strana. */
+
+.v-mist {
+  /* laděno podle fotky – teplý ovesný papír a olivově tmavý inkoust */
+  --paper: #f3f0e6;
+  --deep: #1c180d;
+  --ink-soft: #55503a;
+  --ink-faint: #8c8670;
+  --rule: #e0dbcb;
+  --wrap: clamp(1.25rem, 5vw, 5rem);
+
+  font-family: var(--sans);
+  color: var(--deep);
+  background: var(--paper);
+}
+
+.v-mist .wrap {
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: var(--wrap);
+}
+
+.v-mist a {
+  text-decoration: none;
+}
+
+.v-mist :focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 3px;
+}
+
+/* --- horní lišta --- */
+
+.v-mist .bar {
+  /* lišta drží nahoře. Zůstává mimo tok (fixed), aby se plakátová
+     titulní strana neposunula; vnitřek je zarovnaný s .wrap */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.4rem;
+  padding-inline: max(var(--wrap), (100% - 74rem) / 2 + var(--wrap));
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.v-mist .mark {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.v-mist .bar__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.9rem, 2.5vw, 2rem);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.v-mist .bar__nav a {
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.v-mist .bar__nav a:hover {
+  color: var(--deep);
+  border-bottom-color: var(--ink-faint);
+}
+
+/* --- titulní obrazovka: jméno nad hřebeny --- */
+
+.v-mist .hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  padding: clamp(6rem, 16vh, 11rem) var(--wrap) 0;
+  overflow: clip;
+}
+
+.v-mist .hero__text {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.v-mist .kicker {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.v-mist h1 {
+  margin-top: 1.2rem;
+  font-family: var(--serif);
+  font-size: clamp(3rem, 10vw, 7.5rem);
+  font-weight: 200;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.v-mist h1 span {
+  display: block;
+}
+
+.v-mist .hero__tagline {
+  margin-top: 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* pásma hor – horní okraj se rozpouští, takže nejvzdálenější mizí v mlze */
+.v-mist .range {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 64%;
+  display: block;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 1%, #000 33%);
+  mask-image: linear-gradient(to bottom, transparent 1%, #000 33%);
+}
+
+/* Hory z výškových dat se kreslí na plátno a přechod do papíru si
+   malují samy (viz TerrainRange), takže masku nepotřebují. */
+.v-mist .range--terrain {
+  -webkit-mask-image: none;
+  mask-image: none;
+  pointer-events: none;
+}
+
+/* Každé pásmo si nese svou rychlost: nejbližší ujede 120 vw, nejvzdálenější
+   sotva 1 vw. Rozdíl dělá tu hloubku. */
+.v-mist .range__band {
+  translate: calc(
+      var(--p, 0) * var(--speed) * -1 + var(--mx, 0) * var(--drift) * -1
+    )
+    0;
+}
+
+/* --- sekce --- */
+
+.v-mist .block {
+  padding: clamp(3.5rem, 9vw, 7rem) 0;
+  scroll-margin-top: 1.5rem;
+}
+
+.v-mist .block .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+}
+
+.v-mist .block--open .wrap {
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.v-mist .portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 16%;
+  translate: calc(var(--mx, 0) * -5px) calc(var(--my, 0) * -4px);
+}
+
+.v-mist .portrait figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+}
+
+.v-mist .lead {
+  max-width: 38ch;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.v-mist .block h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.875rem, 3.5vw, 2.75rem);
+  font-weight: 200;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.v-mist .block__lead {
+  margin-bottom: 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-faint);
+}
+
+.v-mist .prose {
+  font-size: clamp(1rem, 1.15vw, 1.0625rem);
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.v-mist .prose + .prose {
+  margin-top: 1.1em;
+}
+
+.v-mist .entries {
+  /* přes celou šířku bloku, takže začíná zarovnaný s nadpisem sekce */
+  grid-column: 1 / -1;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: grid;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.v-mist .entry {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.v-mist .entry__period {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  padding-top: 0.4em;
+}
+
+.v-mist .entry h3 {
+  font-family: var(--serif);
+  font-size: 1.4375rem;
+  font-weight: 400;
+}
+
+.v-mist .entry__place {
+  margin: 0.2rem 0 0.7rem;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+}
+
+/* --- kontakt --- */
+
+.v-mist .contact {
+  background: var(--deep);
+  color: var(--paper);
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+  scroll-margin-top: 1.5rem;
+}
+
+.v-mist .contact h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 200;
+  letter-spacing: -0.02em;
+}
+
+.v-mist .contact .prose {
+  margin-top: 0.75rem;
+  color: rgba(243, 240, 230, 0.72);
+}
+
+.v-mist .contact__mail {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 200;
+  color: var(--paper);
+  background-image: linear-gradient(var(--paper), var(--paper));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0 1px;
+  transition: background-size 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.v-mist .contact__mail:hover {
+  background-size: 100% 1px;
+}
+
+.v-mist .social {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 230, 0.7);
+}
+
+.v-mist .social a:hover {
+  color: var(--paper);
+}
+
+.v-mist .foot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.75rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* --- menší obrazovky --- */
+
+@media (max-width: 900px) {
+  .v-mist .range {
+    height: 52%;
+  }
+
+  .v-mist .block .wrap,
+  .v-mist .block--open .wrap {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .v-mist .portrait {
+    width: min(78%, 20rem);
+  }
+
+  .v-mist .entry {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .v-mist .entry__period {
+    padding-top: 0;
+  }
+}
+
+/* --- nástup --- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .v-mist .hero__text > * {
+    animation: mist-rise 1s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  }
+
+  .v-mist .kicker { animation-delay: 0.1s; }
+  .v-mist h1 { animation-delay: 0.18s; }
+  .v-mist .hero__tagline { animation-delay: 0.34s; }
+
+  /* pásma se zvedají postupně odpředu dozadu */
+  .v-mist .range__band {
+    animation: mist-lift 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    animation-delay: var(--delay, 0.25s);
+  }
+
+  /* Hory z výškových dat jsou jedno plátno, ne padesát tvarů, takže
+     nastoupí celý obrázek jedním prolnutím. */
+  .v-mist .range--terrain {
+    animation: mist-fade 1.2s ease 0.2s backwards;
+  }
+}
+
+@keyframes mist-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes mist-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mist-lift {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}

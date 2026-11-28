@@ -1,0 +1,65 @@
+/* Přepínač variant – schválně neutrální, aby nepatřil k žádné z nich.
+   Až si vybereš, stačí ho z App.jsx smazat. */
+
+.switcher {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: clamp(0.75rem, 2.5vw, 1.5rem);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(18, 17, 16, 0.86);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+  font-family: ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.switcher__label {
+  padding: 0 0.6rem 0 0.7rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.switcher__btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.62);
+  background: transparent;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.switcher__btn:hover {
+  color: #fff;
+}
+
+.switcher__btn[aria-pressed='true'] {
+  color: #17150f;
+  background: #fdfcfa;
+}
+
+.switcher__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .switcher__label {
+    display: none;
+  }
+  .switcher__btn {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.75rem;
+  }
+}

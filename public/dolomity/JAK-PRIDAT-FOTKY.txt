@@ -1,0 +1,15 @@
+Sem patří fotky na podstránku o Dolomitech.
+
+1. Zkopíruj do této složky soubory .jpg (klidně i .png).
+2. Otevři src/content.js a dole v části `dolomity` dopiš do `photos`
+   jeden řádek na každou fotku, například:
+
+   { src: '/dolomity/tofana.jpg', alt: 'Výhled z Tofany', caption: 'Tofana di Mezzo, srpen 2025' },
+
+   - src: lomítko, dolomity, lomítko a přesný název souboru
+     (pozor na velká písmena a koncovku)
+   - alt: krátký popis pro ty, kdo fotku nevidí (čtečky, vyhledávače)
+   - caption: popisek, který se zobrazí pod fotkou; může být i prázdný ''
+
+Dokud v `photos` nic není, stránka místo mřížky ukáže poznámku,
+že fotky chybí.

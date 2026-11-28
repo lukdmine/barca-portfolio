@@ -1,0 +1,16 @@
+/* Varianta „Spektrum“ – barevné pohoří. Přebírá celou Cortinu
+   (rozvržení z mist.css, vlnky a podtržení z cortina.css) a mění
+   jen hory: místo šedé do zelené jdou přes fialovou, růžovou,
+   žlutou a zelenou. Barvy pásem se počítají v Spektrum.jsx. */
+
+/* Horní okraj se rozpouští o kousek výš než v Cortině: sytá fialová
+   v dálce potřebuje delší přechod, aby se do papíru vytratila. */
+/* nejbližší pásmo je tu olivové, ne skoro černé */
+.v-cortina.v-spektrum {
+  --ground: #484e26;
+}
+
+.v-spektrum .range {
+  /* o 6 % výšky okna výš než v Cortině (tam 64 %) – zhruba 1,5 cm */
+  height: 70%;
+}
