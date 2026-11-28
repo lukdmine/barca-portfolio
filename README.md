@@ -10,31 +10,31 @@ npm run dev     # vývojový server na http://localhost:5173
 npm run build   # produkční build do dist/
 ```
 
-## Varianty vzhledu
+## Vzhled
 
-Vpravo dole na stránce je přepínač se čtyřmi vzhledy. Volba se pamatuje
-a dá se poslat i odkazem: `?v=paper`, `?v=trail`, `?v=waves`, `?v=ridge`.
+Web má jediný vzhled – Spektrum (`src/variants/Spektrum.jsx`, k tomu
+`mist.css`, `cortina.css` a `spektrum.css`). Načítá ho `src/App.jsx`.
 
-| Přepínač | Soubory | Popis |
-|---|---|---|
-| Papír | `src/variants/Paper.jsx`, `paper.css` | bílá, tisková, patkové písmo |
-| Trail | `src/variants/Trail.jsx`, `trail.css` | tmavá, fotka přes celou obrazovku, okrový akcent |
-| Vlny | `src/variants/Waves.jsx`, `waves.css` | barevná, vlnovky a půlkruhy, černé písmo |
-| Hory | `src/variants/Ridge.jsx`, `ridge.css` | zelená, přírodní, horské hřebeny |
+Ostatní zkoušené vzhledy zůstaly v `src/variants/`, jen se nenačítají
+a do hotového webu se nedostanou. Přepínač vzhledů (`src/switcher.css`)
+se taky nepoužívá. Kdyby se měl vzhled vyměnit, stačí v `src/App.jsx`
+naimportovat jinou variantu a v `index.html` přepsat `data-variant`.
 
-Až si jednu vybereš, stačí z `src/App.jsx` smazat přepínač i nepoužité
-varianty (a k nim `src/switcher.css`).
+## Nasazení
+
+Web běží na https://barcapokorna.cz přes GitHub Pages. Každý push do
+větve `main` ho sám sestaví a nasadí (`.github/workflows/deploy.yml`).
 
 ## Kde měnit obsah
 
 Všechen text je v `src/content.js` – jméno, podtitul, úvod, sekce
 (O mně, Studium, Zkušenosti), kontakt, odkazy, město a rok. Obsah je
-společný všem variantám, takže se změna propíše do všech najednou.
+společný všem variantám.
 
 ## Struktura
 
 - `src/content.js` – texty
-- `src/App.jsx` – přepínač variant
+- `src/App.jsx` – načte vzhled Spektrum
 - `src/index.css` – společný základ (písma, reset)
 - `src/variants/` – jednotlivé vzhledy, každý ve vlastním souboru
 - `src/assets/` – fotka ve dvou velikostech (900 px a 1600 px)

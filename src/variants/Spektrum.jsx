@@ -13,7 +13,7 @@ export default function Spektrum() {
       className="v-cortina v-spektrum"
       accents
       range={<TerrainRange bands={SPECTRUM_BANDS} fadeTo={0.52} />}
-      rangeNote="Pořád Dolomity u Cortiny d'Ampezzo – stejná výšková data jako ve variantě Cortina, jen obarvená. Barvy jsou moje, hřebeny ne."
+      rangeNote="Dolomity u Cortiny d'Ampezzo – skutečná výšková data, jen obarvená. Barvy jsou moje, hřebeny ne."
     />
   )
 }
