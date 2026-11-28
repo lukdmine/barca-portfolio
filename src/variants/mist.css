@@ -56,6 +56,54 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+
+  /* Dokud je nahoře vidět velké jméno, to malé v liště není (třídu
+     .bar--named přidává Mist.jsx). Místo si drží dál, aby se nabídka
+     vedle nehýbala; schované ale není ani pro klávesnici a čtečky.
+     Zmizí až po tom, co slova zajedou. */
+  visibility: hidden;
+  transition: visibility 0s linear 0.5s;
+}
+
+.v-mist .bar--named .mark {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* Jméno vyjíždí zpod své účaří. Samotná čára vidět není – je to jen
+   spodní hrana výřezu: co je pod ní, se nekreslí, takže slova při posunu
+   nahoru vyrůstají „ze země“. Řádek tu má výchozí výšku a účaří verzálek
+   Archiva leží 0,18em nad jeho spodkem; výřez končí pixel pod účařím, aby
+   v klidu neukrojil spodky oblých písmen. Nahoře je volnější kvůli čárce
+   nad Á. */
+.v-mist .mark__clip {
+  display: block;
+  clip-path: inset(-0.7em -0.2em 0.08em -0.2em);
+}
+
+.v-mist .mark__word {
+  display: inline-block;
+  translate: 0 1.2em;
+  /* cesta zpátky pod čáru je kratší a zrychluje */
+  transition: translate 0.45s cubic-bezier(0.55, 0, 0.8, 0.2);
+}
+
+.v-mist .bar--named .mark__word {
+  translate: 0 0;
+  /* nahoru vyjede stejnou křivkou, jakou nastupuje titulní jméno */
+  transition: translate 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* příjmení vyjede o chlup později než jméno */
+.v-mist .bar--named .mark__word + .mark__word {
+  transition-delay: 0.08s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-mist .mark,
+  .v-mist .mark__word {
+    transition: none;
+  }
 }
 
 .v-mist .bar__nav {

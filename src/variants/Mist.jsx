@@ -266,11 +266,50 @@ export function MistLayout({ range, rangeNote, className, accents }) {
     })
   }, [])
 
+  // Jméno v liště je vidět, až když velké jméno nad horami odjede pod
+  // lištu – do té doby by tam bylo dvakrát. Hlídá to IntersectionObserver
+  // (nic se nepočítá při každém kroku scrollu); horní okraj sledované
+  // oblasti je posunutý o výšku lišty, a protože se lišta na úzkém okně
+  // zalamuje, při změně její výšky se hlídání nastaví znovu.
+  const barRef = useRef(null)
+  const nameRef = useRef(null)
+  useEffect(() => {
+    const bar = barRef.current
+    const name = nameRef.current
+    let watcher
+
+    const watch = () => {
+      watcher?.disconnect()
+      const edge = bar.offsetHeight
+      watcher = new IntersectionObserver(
+        ([entry]) => {
+          const gone = !entry.isIntersecting && entry.boundingClientRect.bottom <= edge + 1
+          bar.classList.toggle('bar--named', gone)
+        },
+        { rootMargin: `-${edge}px 0px 0px 0px` },
+      )
+      watcher.observe(name)
+    }
+
+    // ResizeObserver se ozve hned po připojení, takže hlídání rovnou spustí
+    const sizes = new ResizeObserver(watch)
+    sizes.observe(bar)
+
+    return () => {
+      sizes.disconnect()
+      watcher?.disconnect()
+    }
+  }, [])
+
   return (
     <div className={className ? `v-mist ${className}` : 'v-mist'}>
-      <header className="bar">
+      <header className="bar" ref={barRef}>
+        {/* slova jsou zvlášť, aby mohla vyjet těsně po sobě – viz mist.css */}
         <a className="mark" href="#top">
-          {content.firstName} {content.lastName}
+          <span className="mark__clip">
+            <span className="mark__word">{content.firstName}</span>{' '}
+            <span className="mark__word">{content.lastName}</span>
+          </span>
         </a>
         <nav className="bar__nav">
           {content.nav.map((item, i) => (
@@ -288,7 +327,7 @@ export function MistLayout({ range, rangeNote, className, accents }) {
       <section className="hero" id="top">
         <div className="hero__text">
           <p className="kicker">{content.eyebrow}</p>
-          <h1>
+          <h1 ref={nameRef}>
             <span>{content.firstName}</span>
             <span>{content.lastName}</span>
           </h1>
