@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import portrait900 from '../assets/portrait-900.jpg'
 import portrait1600 from '../assets/portrait-1600.jpg'
 import { content } from '../content'
@@ -301,9 +301,33 @@ export function MistLayout({ range, rangeNote, className, accents }) {
     }
   }, [])
 
+  // Na telefonu se záložky do lišty nevejdou, takže jsou schované pod
+  // tlačítkem „Menu“ a rozbalí se pod lištu (styly v mist.css, na širším
+  // okně se tlačítko nezobrazuje a stav nic nedělá). Nabídku zavře výběr
+  // záložky, klávesa Esc i dotyk kamkoli mimo lištu.
+  const [menuOpen, setMenuOpen] = useState(false)
+  useEffect(() => {
+    if (!menuOpen) return
+    const close = () => setMenuOpen(false)
+    const onKey = (event) => {
+      if (event.key === 'Escape') close()
+    }
+    const onPointer = (event) => {
+      if (!barRef.current.contains(event.target)) close()
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onPointer)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onPointer)
+    }
+  }, [menuOpen])
+
   return (
     <div className={className ? `v-mist ${className}` : 'v-mist'}>
-      <header className="bar" ref={barRef}>
+      {/* data-open: třídu lišty si přepíná hlídání jména výš, tak ať se
+          stav nabídky nepere o stejný atribut */}
+      <header className="bar" ref={barRef} data-open={menuOpen ? '' : undefined}>
         {/* slova jsou zvlášť, aby mohla vyjet těsně po sobě – viz mist.css */}
         <a className="mark" href="#top">
           <span className="mark__clip">
@@ -311,12 +335,22 @@ export function MistLayout({ range, rangeNote, className, accents }) {
             <span className="mark__word">{content.lastName}</span>
           </span>
         </a>
-        <nav className="bar__nav">
+        <button
+          type="button"
+          className="bar__toggle"
+          aria-expanded={menuOpen}
+          aria-controls="bar-nav"
+          onClick={() => setMenuOpen((wasOpen) => !wasOpen)}
+        >
+          {menuOpen ? 'Zavřít' : 'Menu'}
+        </button>
+        <nav className="bar__nav" id="bar-nav">
           {content.nav.map((item, i) => (
             <a
               key={item.id}
               href={`#${item.id}`}
               className={accents ? `tone--${TONES[i % TONES.length]}` : undefined}
+              onClick={() => setMenuOpen(false)}
             >
               {item.label}
             </a>

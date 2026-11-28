@@ -106,6 +106,11 @@
   }
 }
 
+/* tlačítko nabídky je jen na telefonu – viz „telefon“ dole */
+.v-mist .bar__toggle {
+  display: none;
+}
+
 .v-mist .bar__nav {
   display: flex;
   flex-wrap: wrap;
@@ -393,6 +398,92 @@
 
   .v-mist .entry__period {
     padding-top: 0;
+  }
+}
+
+/* --- telefon ---
+   Počítač a tablet zůstávají, jak jsou. Na telefonu se mění dvě věci:
+   záložky se schovají pod tlačítko „Menu“ a hory se přestanou zužovat. */
+
+@media (max-width: 600px) {
+  /* lišta je jeden nízký řádek: vlevo jméno (až vyjede), vpravo Menu */
+  .v-mist .bar {
+    flex-wrap: nowrap;
+    padding-block: 1rem;
+    transition: background-color 0.25s ease;
+  }
+
+  /* s rozbalenou nabídkou je lišta plná, ať na sebe s ní navazuje */
+  .v-mist .bar[data-open] {
+    background: var(--paper);
+  }
+
+  .v-mist .bar__toggle {
+    display: block;
+    /* plocha pro prst je větší než nápis, ale nápis se tím neposune */
+    margin: -0.75rem;
+    padding: 0.75rem;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
+  /* Nabídka visí pod lištou a rozbaluje se shora dolů: stejně jako
+     u jména je to výřez, jehož spodní hrana sjíždí. Zavřená není vidět
+     ani pro klávesnici a čtečky. */
+  .v-mist .bar__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0 var(--wrap) 1.6rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+    font-size: 0.8125rem;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.3s cubic-bezier(0.55, 0, 0.8, 0.2),
+      visibility 0s linear 0.3s;
+  }
+
+  .v-mist .bar[data-open] .bar__nav {
+    visibility: visible;
+    /* o pixel přes spodek, ať se neukrojí linka pod nabídkou */
+    clip-path: inset(0 0 -1px 0);
+    transition:
+      clip-path 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+      visibility 0s;
+  }
+
+  /* odstup je nad záložkou, takže barevné podtržení zůstává těsně pod
+     textem a řádek je dost vysoký na prst */
+  .v-mist .bar__nav a {
+    padding-top: 1.15rem;
+  }
+
+  /* Celá šířka pohoří by se do telefonu smáčkla do jehel. Vodorovné
+     měřítko proto neklesne pod tři čtvrtiny svislého a z krajiny se
+     ukáže prostřední výřez – viz fit() v TerrainRange.jsx. */
+  .v-mist .range--terrain {
+    --range-stretch: 0.75;
+  }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .v-mist .bar,
+  .v-mist .bar__nav,
+  .v-mist .bar[data-open] .bar__nav {
+    transition: none;
   }
 }
 

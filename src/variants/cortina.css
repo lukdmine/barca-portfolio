@@ -129,6 +129,15 @@
   gap: clamp(1.5rem, 3.5vw, 3rem);
 }
 
+/* na telefonu se text vedle fotky nevejde (zbylo by slovo na řádek),
+   takže jde fotka nad něj */
+@media (max-width: 600px) {
+  .v-mist.v-cortina .block--open .wrap {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
 .v-mist.v-cortina .block--open .lead {
   color: rgba(238, 240, 228, 0.82);
 }

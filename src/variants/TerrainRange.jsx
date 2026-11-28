@@ -24,7 +24,8 @@ import { COLS, TURN_DEG, bandColumns, bandRidge } from './cortinaBands'
 const PAN_KM = 11
 
 // Soustava, ve které jsou pásma spočítaná (dřív viewBox 0 0 1200 600).
-// Plátno se do ní roztahuje nezávisle na šířku i na výšku.
+// Plátno se do ní roztahuje nezávisle na šířku i na výšku; jen na
+// telefonu se šířka dál nezužuje a ukáže se výřez – viz fit().
 const VIEW_W = 1200
 const VIEW_H = 600
 const FLOOR = 700 // kam se pásma uzavírají – bezpečně pod spodní hranou
@@ -260,13 +261,25 @@ function createRange(canvas, bands, { panning, baseAzimuth, fadeTo }) {
       canvas.width = width
       canvas.height = height
     }
-    sx = (box.width * ratio || width) / VIEW_W
+    const span = box.width * ratio || width
+    sx = span / VIEW_W
     sy = (box.height * ratio || height) / VIEW_H
     ox = left - x0
     oy = top - y0
     dirty = true
 
     const style = getComputedStyle(canvas)
+
+    // Na úzkém a vysokém okně (telefon) by se celá šířka krajiny smáčkla
+    // do pár centimetrů a z hor by zbyly jehly. CSS proto může přes
+    // --range-stretch říct, kolikrát nejmíň má být vodorovné měřítko
+    // proti svislému; když by vyšlo menší, krajina se nezužuje dál a ukáže
+    // se z ní jen prostřední výřez, kraje zůstanou za okrajem plátna.
+    const least = sy * (Number.parseFloat(style.getPropertyValue('--range-stretch')) || 0)
+    if (least > sx) {
+      sx = least
+      ox += (span - VIEW_W * sx) / 2
+    }
     fills = bands.map((band) => {
       const fill = ctx.createLinearGradient(0, band.peak, 0, band.peak + band.amp * 0.32)
       fill.addColorStop(0, band.crest)
